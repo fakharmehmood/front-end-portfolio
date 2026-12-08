@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>THE LISTING STUDIO — An independent LAMA concept</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="announcement">AN INDEPENDENT PORTFOLIO CONCEPT <span>✦</span> MADE FOR LAMA RETAIL</div>
+<header>
+  <a href="#top" class="logo">LAMA<span> / THE LISTING STUDIO</span></a>
+  <nav>
+    <a href="#studio">THE STUDIO</a>
+    <a href="#output">OUTPUTS</a>
+    <a href="#how">HOW IT WORKS</a>
+    <button id="teamOpen">FOR THE TEAM ↗</button>
+  </nav>
+  <div class="header-note">CONCEPT DEMO</div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dash"></span> THE LISTING STUDIO &nbsp; / &nbsp; 004</div>
+      <h1>Every listing,<br><em>built right.</em></h1>
+      <p>Turn an article code and a few details into error-free SKU codes, SEO tags, bilingual product copy and a clean size chart—ready for the merchandising and content team to review.</p>
+      <a class="button black" href="#studio">START A LISTING <span>↗</span></a>
+      <div class="hero-note"><span>✦</span> Drafts only. Nothing publishes without a human check.</div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-head">SAMPLE OUTPUT</div>
+        <div class="hero-sku">WAW26TP205&nbsp;-&nbsp;SML&nbsp;-&nbsp;COF</div>
+        <div class="hero-sku-sub">CRINKLE KNIT BUTTON-DOWN · Coffee</div>
+        <div class="hero-rows">
+          <div><small>SKU CODES</small><strong>× 36 generated</strong></div>
+          <div><small>SEO TAGS</small><strong>standardised</strong></div>
+          <div><small>COPY</small><strong>EN + Urdu</strong></div>
+          <div><small>SIZE CHART</small><strong>clean HTML</strong></div>
+        </div>
+      </div>
+      <div class="hero-index">04 / 06</div>
+    </div>
+    <div class="vertical">EVERY PIECE, EVERY SIZE, EVERY COLOUR</div>
+  </section>
+
+  <div class="ticker">
+    <span>CLEAN SKU CODES</span><b>✦</b>
+    <span>STANDARDISED SEO</span><b>✦</b>
+    <span>BILINGUAL COPY</span><b>✦</b>
+    <span>SHOPIFY-READY CSV</span><b>✦</b>
+    <span>CLEAN SIZE CHARTS</span>
+  </div>
+
+  <section class="studio" id="studio">
+    <div class="section-intro">
+      <div>
+        <div class="eyebrow"><span class="dash"></span> THE STUDIO &nbsp; / &nbsp; 002</div>
+        <h2>Build the listing <em>in one pass.</em></h2>
+        <p>Enter the article code or build it from its parts, choose colours and sizes, and describe the fabric and fit. The studio assembles every output below the form.</p>
+      </div>
+      <div class="section-aside">SKU · SEO · COPY · EXPORT <span>✳</span></div>
+    </div>
+
+    <div class="workspace">
+      <aside class="controls">
+        <div class="control-heading"><div><small>THE DETAILS</small><h3>Describe the piece</h3></div><span>01 — 07</span></div>
+
+        <div class="field">
+          <label for="title">PRODUCT TITLE</label>
+          <input id="title" type="text" placeholder="e.g. Crinkle Knit Button-Down" autocomplete="off">
+          <span class="helper">Shown in copy and SEO. Kept in the store's title style.</span>
+        </div>
+
+        <div class="field">
+          <label>ARTICLE CODE</label>
+          <div class="mode-switch">
+            <button class="mode active" data-art="paste">PASTE CODE</button>
+            <button class="mode" data-art="build">BUILD FROM PARTS</button>
+          </div>
+        </div>
+
+        <div class="field" id="pasteField">
+          <label for="article">FULL ARTICLE CODE</label>
+          <input id="article" type="text" placeholder="e.g. WAW26TP205" autocomplete="off">
+          <span class="helper">Format: Dept + Season + Year + Category + 3-digit style.</span>
+        </div>
+
+        <div class="build-parts" id="buildField" hidden>
+          <div class="field"><label for="dept">DEPARTMENT</label><select id="dept"></select></div>
+          <div class="field"><label for="season">SEASON</label><select id="season"></select></div>
+          <div class="field two-col">
+            <div><label for="year">YEAR</label><select id="year"></select></div>
+            <div><label for="style">STYLE NO.</label><input id="style" type="text" inputmode="numeric" placeholder="205" autocomplete="off"></div>
+          </div>
+          <div class="field"><label for="cat">CATEGORY</label><select id="cat"></select></div>
+        </div>
+
+        <div class="field">
+          <label>COLOURS</label>
+          <div id="colorChips" class="chips"></div>
+          <div class="custom-row">
+            <input id="customColor" type="text" placeholder="Add colour name or 3-letter code" autocomplete="off">
+            <button type="button" id="addColor">+ ADD</button>
+          </div>
+          <span class="helper">Pick from the store's real colour codes, or add your own.</span>
+        </div>
+
+        <div class="field">
+          <label>SIZES</label>
+          <div id="sizeChips" class="chips"></div>
+          <span class="helper" id="sizeHelper">Apparel sizes by default. Shoe categories switch to UK sizes.</span>
+        </div>
+
+        <div class="field two-col">
+          <div><label for="fabric">FABRIC</label><input id="fabric" type="text" placeholder="e.g. Crinkle knit" autocomplete="off"></div>
+          <div><label for="fit">FIT</label><input id="fit" type="text" placeholder="e.g. Relaxed" autocomplete="off"></div>
+        </div>
+
+        <div class="field">
+          <label for="occ">BEST FOR</label>
+          <select id="occ">
+            <option value="everyday">Everyday</option>
+            <option value="office">Office</option>
+            <option value="formal">Formal</option>
+            <option value="winter">Layering / Winter</option>
+            <option value="leisure">Weekend / Leisure</option>
+          </select>
+        </div>
+
+        <button class="button black full" id="generate">GENERATE THE LISTING <span>↗</span></button>
+        <p class="control-foot">NO LOGIN. EVERYTHING STAYS IN YOUR BROWSER.</p>
+      </aside>
+
+      <div class="results" aria-live="polite" id="output">
+        <div class="results-head">
+          <div>
+            <div class="eyebrow">THE OUTPUTS <span>✳</span></div>
+            <h3 id="outTitle">Ready when you are</h3>
+            <p id="outSub">Generate a listing to see SKU codes, SEO, copy and exports here.</p>
+          </div>
+          <div class="out-actions" id="outActions" hidden>
+            <button class="out-btn" id="copyAll">COPY ALL</button>
+            <button class="out-btn" id="downloadCsv">DOWNLOAD CSV ↓</button>
+            <button class="out-btn" id="downloadChart">SIZE CHART HTML ↓</button>
+          </div>
+        </div>
+        <div id="empty" class="empty">
+          <span>✳</span>
+          <h3>Let's put a listing together.</h3>
+          <p>Fill in the details on the left and press <strong>Generate the listing</strong>. You'll get SKU codes for every size and colour, standardised SEO tags, bilingual copy, a size chart and a Shopify-ready CSV.</p>
+        </div>
+        <div id="panels" hidden></div>
+        <p class="result-disclaimer">Every output is a <strong>draft for a human to review</strong>. SKU codes follow the structure observed in LAMA's public catalog; confirm against internal standards before use. Copy is template-based, not AI-generated. Nothing is published automatically. Data in this demo is a static snapshot.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div>
+      <div class="eyebrow"><span class="dash"></span> THE IDEA &nbsp; / &nbsp; 003</div>
+      <h2>Less manual entry.<br><em>Fewer mistakes.</em></h2>
+      <p>A concept for the merchandising and content team: turn the details already in hand into consistent, ready-to-review listing content.</p>
+    </div>
+    <div class="steps">
+      <div><span>01</span><div><h3>Enter the details</h3><p>Article code, colours, sizes, fabric and fit.</p></div></div>
+      <div><span>02</span><div><h3>Generate the outputs</h3><p>SKU codes, SEO tags, bilingual copy and a size chart in one pass.</p></div></div>
+      <div><span>03</span><div><h3>Review and export</h3><p>Copy the content or download a Shopify-ready CSV, then a human approves.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-brand">LAMA <span>/ THE LISTING STUDIO</span></div>
+  <p><strong>Unofficial portfolio concept by Fakhar Mehmood.</strong> Not affiliated with or endorsed by LAMA Retail. Article-code structure and colour codes are derived from its public catalog snapshot for demonstration. This is a drafting tool: no listings are published, and all output should be reviewed before use.</p>
+  <div class="footer-end">DESIGNED AS A PROOF OF WORK <span>© CONCEPT DEMO</span></div>
+</footer>
+
+<dialog id="teamDialog">
+  <div class="modal-head">
+    <div>
+      <div class="eyebrow">THE BUSINESS IDEA</div>
+      <h2>Why a listing studio?</h2>
+    </div>
+    <button id="teamClose" aria-label="Close">×</button>
+  </div>
+  <p>Manual catalog entry is slow and a common source of small inconsistencies—misspelled colour names, mismatched size codes, and uneven product descriptions. A drafting tool can turn the details a team already has into consistent, reviewable output.</p>
+  <div class="modal-box"><strong>What this prototype does</strong>
+    <p>Generates size-and-colour SKU codes from the article code using the structure seen in LAMA's public catalog, standardises a product type and SEO tags, writes template-based copy in English and Roman Urdu, and exports a clean HTML size chart plus a Shopify-style CSV. Everything runs in the browser.</p>
+  </div>
+  <div class="modal-box"><strong>What it does not do</strong>
+    <p>It does not publish anything, check live stock or price, or guarantee codes match internal standards. Copy is generated from templates (not AI), so it needs an editor's pass. For production: connect to an authorized catalog, map to the store's exact code tables, add validation against live data, and add an approval workflow.</p>
+  </div>
+  <p>All output is a draft for human review.</p>
+</dialog>
+</body>
+</html>

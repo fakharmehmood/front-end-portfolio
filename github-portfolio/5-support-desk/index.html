@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>THE SUPPORT DESK — An independent LAMA concept</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="kb.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="announcement">AN INDEPENDENT PORTFOLIO CONCEPT <span>✦</span> MADE FOR LAMA RETAIL</div>
+<header>
+  <a href="#top" class="logo">LAMA<span> / THE SUPPORT DESK</span></a>
+  <nav>
+    <a href="#desk">THE CHAT</a>
+    <a href="#kb">KNOWLEDGE BASE</a>
+    <a href="#how">HOW IT WORKS</a>
+    <button id="teamOpen">FOR THE TEAM ↗</button>
+  </nav>
+  <div class="header-note">CONCEPT DEMO</div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dash"></span> THE SUPPORT DESK &nbsp; / &nbsp; 005</div>
+      <h1>Every question,<br><em>in your language.</em></h1>
+      <p>English ya Roman Urdu — poochiye kaise bhi. Yeh concept assistant order tracking, sizes, returns, payments aur delivery ke common sawalon ka jawab deta hai, aur zaroorat par human handoff brief tayar karta hai.</p>
+      <a class="button black" href="#desk">CHAT KARKE DEKHEIN <span>↗</span></a>
+      <div class="hero-note"><span>✦</span> Rule-based concept. No AI, no API, koi cost nahi.</div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-head">
+          <div class="phone-avatar">L</div>
+          <div>
+            <div class="phone-name">LAMA Support</div>
+            <div class="phone-status"><span class="dot"></span> online · concept demo</div>
+          </div>
+        </div>
+        <div class="phone-body">
+          <div class="pmsg bot">Assalam o alaikum! Kaise madad kar sakta hoon?</div>
+          <div class="pmsg me">Mera order kahan hai?</div>
+          <div class="pmsg bot">Dispatch ke baad tracking link aap ke email mein milta hai. <span class="plink">FAQ ↗</span></div>
+          <div class="pmsg quick"><span>Return policy</span><span>Payment</span><span>Insan se baat karo</span></div>
+        </div>
+      </div>
+      <div class="hero-badge">RULE-BASED CONCEPT</div>
+      <div class="hero-index">05 / 06</div>
+    </div>
+    <div class="vertical">ENGLISH · ROMAN URDU · HUMAN HANDOFF</div>
+  </section>
+
+  <div class="ticker">
+    <span>UNDERSTANDS ENGLISH</span><b>✦</b>
+    <span>ROMAN URDU</span><b>✦</b>
+    <span>ORDER TRACKING</span><b>✦</b>
+    <span>SIZES &amp; FIT</span><b>✦</b>
+    <span>RETURNS</span><b>✦</b>
+    <span>HUMAN HANDOFF</span>
+  </div>
+
+  <section class="desk" id="desk">
+    <div class="section-intro">
+      <div>
+        <div class="eyebrow"><span class="dash"></span> THE DESK &nbsp; / &nbsp; 002</div>
+        <h2>Ask it <em>anything reasonable.</em></h2>
+        <p>Type in English or Roman Urdu, tap a quick reply, or use TRY IT from the knowledge base below. AUTO mode replies in the language you asked in; force EN or اردو any time.</p>
+      </div>
+      <div class="section-aside">CHAT · ENGINE · HANDOFF <span>✳</span></div>
+    </div>
+
+    <div class="workspace">
+      <div class="chat">
+        <div class="chat-head">
+          <div class="chat-avatar">L</div>
+          <div class="chat-id">
+            <div class="chat-name">LAMA Support</div>
+            <div class="chat-status"><span class="dot"></span> online · replies in seconds</div>
+          </div>
+          <div class="lang-switch" role="group" aria-label="Reply language">
+            <button id="langEn" data-lang="en">EN</button>
+            <button id="langAuto" class="active" data-lang="auto">AUTO</button>
+            <button id="langUr" data-lang="ur">اردو</button>
+          </div>
+        </div>
+        <div class="chat-banner">CONCEPT DEMO — ANSWERS COME FROM A WEBSITE SNAPSHOT, NOT LIVE DATA.</div>
+        <div class="chat-messages" id="messages" aria-live="polite"></div>
+        <div class="chat-quick" id="quick"></div>
+        <form class="chat-input" id="chatForm">
+          <input id="chatText" type="text" placeholder="Type in English or Roman Urdu…" autocomplete="off" aria-label="Message">
+          <button type="submit" id="sendBtn" aria-label="Send">SEND ↗</button>
+        </form>
+      </div>
+
+      <aside class="side">
+        <div class="side-card" id="engineCard">
+          <div class="side-head"><small>THE ENGINE</small><span id="engineToggle">HIDE</span></div>
+          <div id="engineBody">
+            <p class="side-note">Rule-based keyword matching — no AI, no API. Ask something to see the engine at work.</p>
+            <div id="engineOut" hidden>
+              <div class="eng-row"><small>INPUT</small><span id="engInput"></span></div>
+              <div class="eng-row"><small>INTENT</small><span id="engIntent"></span></div>
+              <div class="eng-row"><small>SCORE</small><span id="engScore"></span></div>
+              <div class="eng-row"><small>MATCHED</small><span id="engMatched" class="eng-kws"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-card" id="handoffCard" hidden>
+          <div class="side-head"><small>HUMAN HANDOFF</small><span id="handoffTime"></span></div>
+          <p class="side-note">A production build would route this brief to a support queue or a verified WhatsApp Business line. Copy it, or use the official channels.</p>
+          <pre id="handoffText" class="handoff-pre"></pre>
+          <div class="side-actions">
+            <button id="copyHandoff" class="out-btn">COPY BRIEF</button>
+            <button id="resetHandoff" class="out-btn ghost">DISMISS</button>
+          </div>
+          <div class="channels">
+            <a href="https://www.instagram.com/lamaretail/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
+            <a href="https://www.facebook.com/Lama-105719344378446" target="_blank" rel="noopener noreferrer">FACEBOOK ↗</a>
+            <a href="https://www.youtube.com/channel/UCy2wnvTRxfUshTztbdDds2g" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>
+            <a href="https://pk.lamaretail.com/pages/faqs" target="_blank" rel="noopener noreferrer">OFFICIAL FAQ ↗</a>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <div class="side-head"><small>DEMO CONTROLS</small></div>
+          <div class="side-actions">
+            <button id="sampleBtn" class="out-btn">TRY A SAMPLE ↺</button>
+            <button id="resetBtn" class="out-btn ghost">RESET CHAT</button>
+          </div>
+          <p class="side-note" style="margin-top:12px">Everything runs in your browser. Nothing is stored or sent anywhere.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="kbase" id="kb">
+    <div class="section-intro">
+      <div>
+        <div class="eyebrow"><span class="dash"></span> THE KNOWLEDGE BASE &nbsp; / &nbsp; 003</div>
+        <h2>The brain, <em>in the open.</em></h2>
+        <p>Every intent the assistant understands, with a sample question in both languages. Tap TRY IT to test it in the chat above.</p>
+      </div>
+      <div class="section-aside">SAMPLES ARE EDITABLE IN kb.js <span>✳</span></div>
+    </div>
+    <div class="kb-grid" id="kbGrid"></div>
+    <p class="kb-note">Answers are a snapshot of LAMA's public site (FAQ, policy page, store details) captured for demonstration — including a known discrepancy between the FAQ (7-day exchange) and the policy page (30-day), which the assistant honestly surfaces instead of hiding. Verify before relying on any policy detail.</p>
+  </section>
+
+  <section id="how" class="how">
+    <div>
+      <div class="eyebrow"><span class="dash"></span> THE IDEA &nbsp; / &nbsp; 004</div>
+      <h2>Fewer "where<br><em>is my order?" emails.</em></h2>
+      <p>A concept for answering the most repeated shopper questions in both of Pakistan's working languages, and handing the rest to a human with context.</p>
+    </div>
+    <div class="steps">
+      <div><span>01</span><div><h3>Type in either language</h3><p>English, Roman Urdu — or a mix of both.</p></div></div>
+      <div><span>02</span><div><h3>The engine matches intent</h3><p>Keyword scoring picks the right answer; the engine view shows its work.</p></div></div>
+      <div><span>03</span><div><h3>Answer, or clean handoff</h3><p>A sourced reply with quick follow-ups — or a transcript brief for a human agent.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-brand">LAMA <span>/ THE SUPPORT DESK</span></div>
+  <p><strong>Unofficial portfolio concept by Fakhar Mehmood.</strong> Not affiliated with or endorsed by LAMA Retail. This is a rule-based demo: no AI model, no API key, no live data, no real customer support is provided. Policy details come from a public website snapshot and may be outdated or inconsistent. For production: a real NLU or LLM behind an authorized backend, the official WhatsApp Business API with a verified number, live and reviewed policy content, and human quality assurance in both languages.</p>
+  <div class="footer-end">DESIGNED AS A PROOF OF WORK <span>© CONCEPT DEMO</span></div>
+</footer>
+
+<dialog id="teamDialog">
+  <div class="modal-head">
+    <div>
+      <div class="eyebrow">THE BUSINESS IDEA</div>
+      <h2>Why a bilingual desk?</h2>
+    </div>
+    <button id="teamClose" aria-label="Close">×</button>
+  </div>
+  <p>Most of the support effort in fashion retail is a short list of repeated questions — tracking, sizing, returns, payments — asked in English and Roman Urdu. A well-built front-line assistant can resolve the routine part and route the rest to a human with a clean transcript brief.</p>
+  <div class="modal-box"><strong>What this prototype does</strong>
+    <p>Understands common questions in English and Roman Urdu using transparent keyword scoring, answers from a sample knowledge base built from LAMA's public site (with sources linked), switches reply language on demand, and prepares a human handoff brief with the full transcript. No AI, no API, zero running cost — ideal proof-of-work.</p>
+  </div>
+  <div class="modal-box"><strong>What it does not do</strong>
+    <p>It does not access live orders, payment or delivery data, and it cannot actually route to an agent or a real WhatsApp number. It is not an official LAMA integration. Policy content is a snapshot and where the site's own pages disagree (e.g. 7-day vs 30-day exchange), the demo says so rather than guessing.</p>
+  </div>
+  <p>For production: authorized backend, live order data, official WhatsApp Business API, reviewed bilingual content, and measurement (resolution rate, handoff rate).</p>
+</dialog>
+</body>
+</html>

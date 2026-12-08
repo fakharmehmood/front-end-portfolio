@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAMA Retail — Smart Interactive "Find My Size" Recommender Prototype</title>
+  <meta name="description" content="Interactive Size Intelligence prototype built with real garment specifications from pk.lamaretail.com to reduce size-related exchanges and boost conversion." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Editorial Announcement Strip -->
+  <div class="top-strip">
+    <span>Interactive Prototype Built for LAMA Retail</span>
+    <span class="dot">•</span>
+    <span>Powered by 18 Real Live Articles &amp; Garment Specs from pk.lamaretail.com</span>
+    <span class="dot">•</span>
+    <span>Apparel Tops · Bottoms · Footwear</span>
+  </div>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <a href="#top" class="brand-wordmark">LAMA</a>
+        <span class="brand-sub" id="hdr-sub">SIZE INTELLIGENCE · DEMO</span>
+      </div>
+
+      <nav class="main-nav" aria-label="Prototype Views">
+        <button class="nav-tab active" data-tab="pdp" id="tab-btn-pdp">
+          <span id="lbl-tab-pdp">Live Storefront Demo</span>
+        </button>
+        <button class="nav-tab" data-tab="passport" id="tab-btn-passport">
+          <span id="lbl-tab-passport">My Fit Passport</span>
+          <span class="nav-badge" id="passport-nav-badge">18 Items</span>
+        </button>
+        <button class="nav-tab" data-tab="pitch" id="tab-btn-pitch">
+          <span id="lbl-tab-pitch">For LAMA Team (ROI)</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="sku-chip" style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase;">Concept Demo · Non-Commercial</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-wrap" id="top">
+
+    <!-- ==================== TAB 1: LIVE STOREFRONT DEMO (PDP) ==================== -->
+    <section class="tab-panel active" id="panel-pdp">
+
+      <!-- Real Lama Article Selector Strip -->
+      <div class="catalog-strip-card">
+        <div class="strip-header">
+          <div class="strip-title">
+            <span class="live-dot"></span>
+            <span>Select Any Real pk.lamaretail.com Article to Test Size Finder</span>
+          </div>
+          <div class="filter-pills" id="pdp-filters">
+            <button class="filter-pill active" data-filter="all">All (18)</button>
+            <button class="filter-pill" data-filter="woman_tops">Woman Tops (4)</button>
+            <button class="filter-pill" data-filter="woman_bottoms">Woman Bottoms (3)</button>
+            <button class="filter-pill" data-filter="man_tops">Man Tops (4)</button>
+            <button class="filter-pill" data-filter="man_bottoms">Man Bottoms (3)</button>
+            <button class="filter-pill" data-filter="shoes">Footwear (4)</button>
+          </div>
+        </div>
+        <div class="product-rail" id="product-rail"></div>
+      </div>
+
+      <!-- Authentic Lama Product Detail Page Layout -->
+      <div class="pdp-grid">
+        <!-- Left: Gallery -->
+        <div class="pdp-gallery">
+          <div class="gallery-main-wrap">
+            <img id="pdp-main-img" class="gallery-main-img" src="" alt="Lama Product" />
+            <span class="gallery-tag" id="pdp-gallery-tag">FALL WINTER '26</span>
+            <span class="gallery-silhouette-tag" id="pdp-silhouette-tag">Relaxed Drop-Shoulder Knit</span>
+          </div>
+          <div class="gallery-thumbs" id="pdp-thumbs"></div>
+        </div>
+
+        <!-- Right: Product Details + Native Find My Size Widget -->
+        <div class="pdp-info">
+          <div class="pdp-breadcrumb">
+            <span id="pdp-crumb">WOMAN / PULLOVERS</span>
+            <span class="sku-chip" id="pdp-sku-chip">STYLE: WAW26TP226</span>
+          </div>
+
+          <h1 class="pdp-title" id="pdp-title">CABLE CREW PULLOVER</h1>
+
+          <div class="pdp-price-row">
+            <span class="pdp-price" id="pdp-price">Rs. 8,950</span>
+            <span class="pdp-compare" id="pdp-compare" style="display:none;"></span>
+          </div>
+          <div class="pdp-installment" id="pdp-installment">
+            Or 3 interest-free installments of <strong>Rs. 2,983</strong> with BaadMay
+          </div>
+
+          <div class="pdp-meta-line">
+            <span>Color: <strong id="pdp-color">MULTI</strong></span>
+            <span>Cut: <strong id="pdp-cut">Relaxed Drop-Shoulder</strong></span>
+          </div>
+
+          <!-- NATIVE "FIND MY LAMA SIZE" WIDGET BUTTON -->
+          <button type="button" class="size-finder-cta" id="open-size-drawer-btn">
+            <div class="cta-left">
+              <div class="cta-icon" id="cta-icon">✦</div>
+              <div>
+                <div class="cta-heading" id="cta-heading">Find My Lama Size</div>
+                <div class="cta-sub" id="cta-sub">Takes 15 sec · Real garment specs</div>
+              </div>
+            </div>
+            <span class="cta-arrow" id="cta-arrow">Launch →</span>
+          </button>
+
+          <!-- Size Pills -->
+          <div class="size-label-row">
+            <span class="lbl">Select Size: <span id="selected-size-lbl" style="font-family: var(--font-mono);">—</span></span>
+            <button type="button" class="size-chart-jump" id="jump-spec-btn">View Official Spec Table ↓</button>
+          </div>
+          <div class="size-pills-grid" id="pdp-size-pills"></div>
+
+          <!-- Silhouette / Designer Fit Note -->
+          <div class="pdp-fit-note" id="pdp-fit-note"></div>
+
+          <!-- Action Buttons -->
+          <div class="pdp-actions">
+            <button type="button" class="btn-primary" id="mock-add-bag-btn">Add to Bag (Demo)</button>
+            <a href="#" target="_blank" rel="noopener" class="btn-secondary" id="live-product-link">
+              <span id="lbl-view-live">View Live on pk.lamaretail.com</span> ↗
+            </a>
+          </div>
+
+          <div class="pdp-trust-row">
+            <div class="trust-item">
+              <strong>Free Shipping</strong>
+              Orders above Rs. 2,500
+            </div>
+            <div class="trust-item">
+              <strong>30-Day Exchange</strong>
+              With original tags &amp; receipt
+            </div>
+            <div class="trust-item">
+              <strong>Verified Spec</strong>
+              Parsed from Lama `/pages/`
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official Garment Spec Table (CM / IN) -->
+      <div class="spec-card" id="spec-section">
+        <div class="spec-card-head">
+          <div>
+            <div class="spec-card-title" id="spec-title">Official Lama Garment Measurements — WAW26TP226</div>
+            <div class="spec-card-sub" id="spec-sub">Flat-lay garment specs pulled directly from pk.lamaretail.com. Highlighted row = your recommended fit.</div>
+          </div>
+          <div class="spec-controls">
+            <div class="unit-toggle" id="spec-unit-toggle">
+              <button type="button" class="unit-btn active" data-unit="cm">CM</button>
+              <button type="button" class="unit-btn" data-unit="in">IN</button>
+            </div>
+            <a href="#" target="_blank" rel="noopener" class="btn-secondary" style="padding: 6px 12px; font-size: 11px;" id="verify-spec-link">
+              <span id="lbl-verify-spec">Verify Real Lama Spec Page</span> ↗
+            </a>
+          </div>
+        </div>
+        <div class="spec-table-wrap">
+          <table class="spec-table" id="spec-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MY LAMA FIT PASSPORT ==================== -->
+    <section class="tab-panel" id="panel-passport">
+      <div class="passport-layout">
+        <!-- Left Sticky Profile Editor -->
+        <aside class="passport-sidebar">
+          <div class="section-kicker">One Profile · Entire Store</div>
+          <h2 class="section-title">Your Lama Fit Passport</h2>
+          <p style="font-size: 12.5px; color: var(--ink-secondary); margin-bottom: 18px;">
+            Enter your measurements once — your profile saves locally in your browser and instantly predicts your exact size across every Lama silhouette (Fitted, Relaxed, Baggy, Tailored &amp; Footwear).
+          </p>
+
+          <div class="form-field">
+            <div class="field-label-row"><span class="field-label">Department</span></div>
+            <div class="segmented" id="pp-gender-seg">
+              <button type="button" class="seg-btn" data-gender="woman">Woman</button>
+              <button type="button" class="seg-btn active" data-gender="man">Man</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div class="field-label-row">
+              <span class="field-label">Height</span>
+              <span class="field-val" id="pp-height-readout">5'10" · 178 cm</span>
+            </div>
+            <input type="range" id="pp-height-slider" min="148" max="202" value="178" />
+          </div>
+
+          <div class="form-field">
+            <div class="field-label-row">
+              <span class="field-label">Weight</span>
+              <span class="field-val" id="pp-weight-readout">76 kg · 168 lbs</span>
+            </div>
+            <input type="range" id="pp-weight-slider" min="42" max="125" value="76" />
+          </div>
+
+          <div class="form-field">
+            <div class="field-label-row"><span class="field-label">Body Build</span></div>
+            <div class="segmented cols-4" id="pp-shape-seg">
+              <button type="button" class="seg-btn" data-shape="slim">Lean</button>
+              <button type="button" class="seg-btn active" data-shape="average">Average</button>
+              <button type="button" class="seg-btn" data-shape="broad">Broad</button>
+              <button type="button" class="seg-btn" data-shape="curvy">Curvy</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div class="field-label-row"><span class="field-label">Preferred Fit</span></div>
+            <div class="segmented cols-3" id="pp-fit-seg">
+              <button type="button" class="seg-btn" data-fit="slim">Slim</button>
+              <button type="button" class="seg-btn active" data-fit="regular">Regular</button>
+              <button type="button" class="seg-btn" data-fit="oversized">Relaxed</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div class="field-label-row">
+              <span class="field-label">Foot Length</span>
+              <span class="field-val" id="pp-foot-readout">26.4 cm</span>
+            </div>
+            <input type="range" id="pp-foot-slider" min="21.5" max="29.4" step="0.1" value="26.4" />
+          </div>
+
+          <div class="form-field" style="margin-bottom:0;">
+            <div class="field-label-row"><span class="field-label">Foot Width</span></div>
+            <div class="segmented cols-3" id="pp-width-seg">
+              <button type="button" class="seg-btn" data-width="narrow">Narrow</button>
+              <button type="button" class="seg-btn active" data-width="standard">Standard</button>
+              <button type="button" class="seg-btn" data-width="wide">Wide</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right: Passport Summary & Live Matched Catalog -->
+        <div>
+          <div class="passport-banner">
+            <div>
+              <div class="res-kicker">Estimated Body Profile</div>
+              <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 6px;" id="pp-summary-heading">Man · 5'10" · 76 kg · Regular Fit</h3>
+              <p style="font-size: 12.5px; color: #c7c1b7;" id="pp-summary-body">
+                Est. Chest 99 cm · Waist 32.5" (83 cm) · Hip 98 cm
+              </p>
+            </div>
+            <div class="pb-stats">
+              <div class="pb-stat-box">
+                <div class="pb-stat-lbl">Tops</div>
+                <div class="pb-stat-val" id="pp-quick-top">M</div>
+              </div>
+              <div class="pb-stat-box">
+                <div class="pb-stat-lbl">Bottoms</div>
+                <div class="pb-stat-val" id="pp-quick-bottom">L</div>
+              </div>
+              <div class="pb-stat-box">
+                <div class="pb-stat-lbl">Footwear</div>
+                <div class="pb-stat-val" id="pp-quick-shoe">EU 42</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="passport-grid" id="passport-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FOR LAMA TEAM (ROI & BLUEPRINT) ==================== -->
+    <section class="tab-panel" id="panel-pitch">
+
+      <div class="pitch-hero">
+        <div>
+          <div class="res-kicker">Executive Business Case · Prepared for Lama Retail E-Commerce Team</div>
+          <h1>Turning Lama's 2,143 Static Size Charts into a Live Return-Reduction Engine</h1>
+          <p>
+            Every article on <strong>pk.lamaretail.com</strong> already publishes clean CM/Inches garment tables on <code>/pages/{style}</code> — yet shoppers still have to guess sizes manually, leading to costly 3-week manual exchanges. This lightweight widget reads Lama's existing data automatically with zero catalog re-entry.
+          </p>
+        </div>
+        <button type="button" class="btn-secondary" style="background:#ffffff; border-color:#ffffff;" id="jump-demo-from-pitch">
+          Test Live Product Demo →
+        </button>
+      </div>
+
+      <!-- 4 Real Verified Audit Numbers -->
+      <div class="audit-kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">2,143</div>
+          <div class="kpi-lbl">Static Size Chart Pages</div>
+          <div class="kpi-desc">Already live on pk.lamaretail.com/pages/{style} — ready to power this widget automatically.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num accent-red">0</div>
+          <div class="kpi-lbl">Interactive Size Finders</div>
+          <div class="kpi-desc">Shoppers must manually compare flat-lay CM tables across fitted, relaxed &amp; baggy cuts.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">350 <span style="font-size:15px; font-weight:500;">(15.7%)</span></div>
+          <div class="kpi-lbl">Broken-Size In-Stock Items</div>
+          <div class="kpi-desc">Articles down to 1 remaining size — our smart OOS fallback prevents dead-end bounces.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num accent-green">3 Weeks</div>
+          <div class="kpi-lbl">Current Exchange Cycle</div>
+          <div class="kpi-desc">Manual email/call exchanges cost courier fees, ops labor, and locked-up inventory.</div>
+        </div>
+      </div>
+
+      <!-- Interactive ROI Calculator + Shopify Integration Blueprint -->
+      <div class="roi-grid">
+        <!-- Left: ROI Calculator -->
+        <div class="pitch-card">
+          <div class="section-kicker">Interactive Business Impact</div>
+          <h2 class="section-title">PKR Return-Reduction ROI Estimator</h2>
+          <p style="font-size: 12.5px; color: var(--ink-secondary); margin-bottom: 18px;">
+            Adjust assumptions to estimate monthly &amp; annual operational savings for pk.lamaretail.com.
+          </p>
+
+          <div class="form-field">
+            <div class="field-label-row">
+              <span class="field-label">Monthly Online Orders</span>
+              <span class="field-val" id="roi-orders-val">8,000</span>
+            </div>
+            <input type="range" id="roi-orders" min="1000" max="40000" step="500" value="8000" />
+          </div>
+
+          <div class="form-field">
+            <div class="field-label-row">
+              <span class="field-label">Average Order Value (PKR)</span>
+              <span class="field-val" id="roi-aov-val">Rs. 7,500</span>
+            </div>
+            <input type="range" id="roi-aov" min="3000" max="18000" step="500" value="7500" />
+          </div>
+
+          <div class="form-field">
+            <div class="field-label-row">
+              <span class="field-label">Current Exchange / Return Rate</span>
+              <span class="field-val" id="roi-ret-val">14%</span>
+            </div>
+            <input type="range" id="roi-ret" min="5" max="30" step="1" value="14" />
+          </div>
+
+          <div class="form-field">
+            <div class="field-label-row">
+              <span class="field-label">Cost per Exchange (Courier + Ops)</span>
+              <span class="field-val" id="roi-cost-val">Rs. 750</span>
+            </div>
+            <input type="range" id="roi-cost" min="300" max="2000" step="50" value="750" />
+          </div>
+
+          <div class="form-field">
+            <div class="field-label-row">
+              <span class="field-label">Size-Related Exchanges Prevented</span>
+              <span class="field-val" id="roi-red-val">28%</span>
+            </div>
+            <input type="range" id="roi-red" min="10" max="45" step="1" value="28" />
+          </div>
+
+          <div class="roi-output-box">
+            <div class="res-kicker" style="color: var(--emerald);">Estimated Annual Cost &amp; Ops Savings</div>
+            <div class="roi-big-num" id="roi-annual-savings">Rs. 2,177,280 / yr</div>
+            <div class="roi-sub-grid">
+              <div>
+                <div class="roi-mini-val" id="roi-monthly-savings">Rs. 181,440</div>
+                <div class="roi-mini-lbl">Saved / Month</div>
+              </div>
+              <div>
+                <div class="roi-mini-val" id="roi-exchanges-saved">172 / mo</div>
+                <div class="roi-mini-lbl">Exchanges Avoided</div>
+              </div>
+              <div>
+                <div class="roi-mini-val" id="roi-conv-lift">+Rs. 1.2M / mo</div>
+                <div class="roi-mini-lbl">+2% Fit Confidence Lift</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Shopify Zero-Friction Blueprint -->
+        <div class="pitch-card">
+          <div class="section-kicker">Technical Architecture</div>
+          <h2 class="section-title">Zero-Friction Shopify Integration</h2>
+          <p style="font-size: 12.5px; color: var(--ink-secondary); margin-bottom: 12px;">
+            No expensive $400/month SaaS app needed. Because Lama already stores garment tables at <code>/pages/{style_code}</code>, this single lightweight Liquid snippet connects all <strong>2,143 existing size charts</strong> on <code>pk.lamaretail.com</code> &amp; <code>uae.lamaretail.com</code>:
+          </p>
+
+          <div class="code-panel">
+            <button type="button" class="copy-code-btn" id="copy-shopify-btn">Copy Snippet</button>
+<pre id="shopify-code-block">&lt;!-- Paste inside product-form.liquid above Size Selector --&gt;
+{% assign style_code = product.selected_or_first_available_variant.sku | split: '-' | first | downcase %}
+&lt;div id="lama-size-finder-root"
+     data-style="{{ style_code }}"
+     data-spec-url="/pages/{{ style_code }}"
+     data-category="{{ product.type | escape }}"
+     data-variants='{{ product.variants | json }}'&gt;
+&lt;/div&gt;
+&lt;script defer src="{{ 'lama-size-finder.min.js' | asset_url }}"&gt;&lt;/script&gt;</pre>
+          </div>
+
+          <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; color: var(--ink-secondary);">
+            <div><strong style="color: var(--ink);">1. Zero Re-Entry:</strong> Auto-fetches &amp; parses Lama's existing <code>/pages/{style}</code> CM/IN tables live.</div>
+            <div><strong style="color: var(--ink);">2. Multi-Mode Sizing:</strong> Supports Height &amp; Weight estimation, Direct Flat-Lay Garment Comparison, and EU/UK/US Footwear conversion.</div>
+            <div><strong style="color: var(--ink);">3. Stock-Aware Fallback:</strong> Reads Shopify variant availability to rescue sales when the ideal size is Sold Out.</div>
+            <div><strong style="color: var(--ink);">4. Cross-Store Ready:</strong> Works identically on <code>pk.lamaretail.com</code>, <code>uae.lamaretail.com</code>, and <code>int.lamaretail.com</code>.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portfolio Builder Contact Card (Editable in data.js) -->
+      <div class="builder-card">
+        <div>
+          <div class="section-kicker">Prototype Built Specifically for LAMA Retail</div>
+          <h3 style="font-size: 18px; font-weight: 600;" id="owner-name">Your Name Here</h3>
+          <p style="font-size: 13px; color: var(--ink-secondary);" id="owner-meta">
+            AI-Assisted E-Commerce Web &amp; Tool Builder · Lahore, Pakistan
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;" id="owner-links"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Non-Commercial Portfolio Concept Disclaimer Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">LAMA · SIZE INTELLIGENCE PROTOTYPE</div>
+      <p class="footer-disclaimer">
+        <strong>Unofficial Concept Demo:</strong> Created solely as a private, non-commercial portfolio prototype for LAMA Retail. All product names, SKUs, size specifications, and imagery are the property of LAMA Retail (<code>pk.lamaretail.com</code>). No orders are processed and no personal data is collected or transmitted. Search engine indexing is disabled (<code>noindex</code>).
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER SIZE FINDER DRAWER ==================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="size-drawer" id="size-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-head-title" id="drawer-title">✦ Find My Lama Size</div>
+      <button type="button" class="drawer-close" id="close-drawer-btn" aria-label="Close">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Mini Product Banner -->
+      <div class="drawer-product-mini">
+        <img id="dr-img" src="" alt="" />
+        <div>
+          <div class="mini-title" id="dr-title">CABLE CREW PULLOVER</div>
+          <div class="mini-sub" id="dr-sub">WAW26TP226 · Relaxed Drop-Shoulder Knit</div>
+        </div>
+      </div>
+
+      <!-- Input Controls (Dynamically tailored for Apparel vs Footwear) -->
+      <div id="drawer-inputs-area"></div>
+
+      <!-- Live Instant Recommendation Result -->
+      <div class="result-card" id="drawer-result-card"></div>
+    </div>
+
+    <div class="drawer-foot">
+      <button type="button" class="btn-primary" id="apply-size-btn">Select Size M on Product</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

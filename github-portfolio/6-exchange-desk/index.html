@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>THE EXCHANGE DESK — An independent LAMA concept</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="catalog.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="announcement">AN INDEPENDENT PORTFOLIO CONCEPT <span>✦</span> MADE FOR LAMA RETAIL</div>
+<header>
+  <a href="#top" class="logo">LAMA<span> / THE EXCHANGE DESK</span></a>
+  <nav>
+    <a href="#wizard">START AN EXCHANGE</a>
+    <a href="#rules">THE RULES</a>
+    <a href="#how">HOW IT WORKS</a>
+    <button id="teamOpen">FOR THE TEAM ↗</button>
+  </nav>
+  <div class="header-note">CONCEPT DEMO</div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dash"></span> THE EXCHANGE DESK &nbsp; / &nbsp; 006</div>
+      <h1>Exchanges,<br><em>without the email.</em></h1>
+      <p>Enter your order, pick the item, tell us why — and get a ticket, automatic policy checks and a printable exchange label. A concept for turning a multi-week email cycle into a few minutes.</p>
+      <a class="button black" href="#wizard">START AN EXCHANGE <span>↗</span></a>
+      <div class="hero-note"><span>✦</span> Demo only. No real request is created, anywhere.</div>
+    </div>
+    <div class="hero-visual">
+      <div class="label-mock">
+        <div class="lm-head">
+          <div>
+            <small>EXCHANGE LABEL</small>
+            <strong>EX-DEMO-482913</strong>
+          </div>
+          <span class="lm-bars"></span>
+        </div>
+        <div class="lm-row"><span>ORDER</span><b>LMA-84921</b></div>
+        <div class="lm-row"><span>ITEM</span><b>CABLE CREW PULLOVER · IVORY · M</b></div>
+        <div class="lm-row"><span>REASON</span><b>WRONG SIZE → L</b></div>
+        <div class="lm-steps">
+          <i class="on">REQUESTED</i><i>APPROVED</i><i>PICKUP</i><i>DISPATCHED</i><i>COMPLETED</i>
+        </div>
+      </div>
+      <div class="hero-index">06 / 06</div>
+    </div>
+    <div class="vertical">TICKET · POLICY CHECK · LABEL · TRACKER</div>
+  </section>
+
+  <div class="ticker">
+    <span>TICKET ID IN MINUTES</span><b>✦</b>
+    <span>AUTOMATIC POLICY CHECKS</span><b>✦</b>
+    <span>STATUS TRACKER</span><b>✦</b>
+    <span>PRINTABLE LABEL</span><b>✦</b>
+    <span>NO EMAILS NEEDED</span>
+  </div>
+
+  <section class="wizard" id="wizard">
+    <div class="section-intro">
+      <div>
+        <div class="eyebrow"><span class="dash"></span> THE EXCHANGE &nbsp; / &nbsp; 002</div>
+        <h2>Four steps. <em>Done.</em></h2>
+        <p>Order details → reason → replacement → label. Stuck anywhere? Use the sample order to see the full flow instantly.</p>
+      </div>
+      <div class="section-aside">DEMO DATA · NO BACKEND <span>✳</span></div>
+    </div>
+
+    <div class="steps-bar" id="stepsBar" aria-label="Progress">
+      <div class="sbar on" data-s="1"><span>1</span>ORDER</div>
+      <div class="sbar" data-s="2"><span>2</span>REASON</div>
+      <div class="sbar" data-s="3"><span>3</span>REPLACEMENT</div>
+      <div class="sbar" data-s="4"><span>4</span>LABEL</div>
+    </div>
+
+    <div class="panel" id="stepPanel" aria-live="polite"></div>
+    <p class="wizard-note">This demo uses a static snapshot of 144 public catalog items. It cannot see real orders, stock or prices — for the sample flow, pick the closest match to your item. In production this connects to the order system, live stock and a courier API.</p>
+  </section>
+
+  <section class="rules" id="rules">
+    <div class="section-intro">
+      <div>
+        <div class="eyebrow"><span class="dash"></span> THE RULES, ON THE RECORD &nbsp; / &nbsp; 003</div>
+        <h2>What the policy says <em>(snapshot).</em></h2>
+        <p>The checks this demo applies, taken from LAMA's public policy page and FAQ — including one place where the site disagrees with itself.</p>
+      </div>
+      <div class="section-aside"><a href="https://pk.lamaretail.com/pages/return-exchange-policy" target="_blank" rel="noopener noreferrer">OFFICIAL POLICY PAGE ↗</a></div>
+    </div>
+    <div class="rules-grid">
+      <div class="rule"><small>EXCHANGE WINDOW</small><h3>30 days</h3><p>From delivery, per the official policy page. This demo uses this window for eligibility checks.</p></div>
+      <div class="rule warn"><small>KNOWN DISCREPANCY</small><h3>7 vs 30 days</h3><p>The site's FAQ page mentions exchanges within 7 days, while the policy page says 30 days under listed conditions. The pages currently disagree — confirm on the policy page before relying on either.</p></div>
+      <div class="rule"><small>DAMAGED / MISSING</small><h3>2 days, online</h3><p>Damaged or missing-item claims reported online have a shorter window (2 days from delivery) per the policy page.</p></div>
+      <div class="rule"><small>CONDITIONS</small><h3>Resalable state</h3><p>Unworn, tags attached, original packaging. The portal asks you to confirm each before a ticket is created.</p></div>
+      <div class="rule"><small>SALE ITEMS</small><h3>Usually excluded</h3><p>Clearance / sale items are generally excluded from exchange under the policy. This demo's catalog items are regular catalog pieces.</p></div>
+      <div class="rule"><small>SOURCE</small><h3>Static snapshot</h3><p>All rules above were captured from public pages for demonstration and can change. A production build would read policy content from an authorized, maintained source.</p></div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div>
+      <div class="eyebrow"><span class="dash"></span> THE IDEA &nbsp; / &nbsp; 004</div>
+      <h2>From "email us"<br><em>to "done in minutes".</em></h2>
+      <p>Post-purchase exchanges currently run through email or phone calls and can take weeks. A self-service portal makes the process structured, transparent and trackable.</p>
+    </div>
+    <div class="steps">
+      <div><span>01</span><div><h3>Order + item</h3><p>Order number, delivery date, and the item — or load the sample order.</p></div></div>
+      <div><span>02</span><div><h3>Reason &amp; replacement</h3><p>Wrong size, wrong color, damaged, or changed mind — with the matching follow-up.</p></div></div>
+      <div><span>03</span><div><h3>Checks, ticket &amp; label</h3><p>Policy validation, a ticket ID with a live status tracker, and a printable label.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-brand">LAMA <span>/ THE EXCHANGE DESK</span></div>
+  <p><strong>Unofficial portfolio concept by Fakhar Mehmood.</strong> Not affiliated with or endorsed by LAMA Retail. This demo creates no real exchange request: no order lookup, no stock check, no courier booking, and ticket numbers are illustrative. Policy rules come from a public website snapshot (including a known inconsistency between the FAQ and the policy page) and must be verified before use. For production: authorized order-system access, live stock and price, photo upload with QC, a real status pipeline, and courier/store drop-off integration.</p>
+  <div class="footer-end">DESIGNED AS A PROOF OF WORK <span>© CONCEPT DEMO</span></div>
+</footer>
+
+<dialog id="teamDialog">
+  <div class="modal-head">
+    <div>
+      <div class="eyebrow">THE BUSINESS IDEA</div>
+      <h2>Why self-service?</h2>
+    </div>
+    <button id="teamClose" aria-label="Close">×</button>
+  </div>
+  <p>Exchange and claim requests are a large share of fashion retail support volume, and today they arrive as free-text emails or calls that a human has to interpret, validate against policy, and chase. A portal makes that process structured and self-serve.</p>
+  <div class="modal-box"><strong>What this prototype does</strong>
+    <p>Walks a customer through order details, item selection (from a 144-item public snapshot), reason capture with reason-specific follow-ups (alternate size, color siblings, damaged declaration), automatic policy checks (30-day window, 7-day FAQ discrepancy surfaced honestly, 2-day damaged/missing window, condition confirmations), and produces a ticket ID, a five-stage status tracker, and a printable exchange label with a price-difference calculation.</p>
+  </div>
+  <div class="modal-box"><strong>What it does not do</strong>
+    <p>It cannot see real orders, stock, or prices; it does not create a real ticket, schedule a pickup, process photos, or move money. If a check fails (e.g. outside the 30-day window) it is shown as a warning and the demo continues for illustration — a production system would block or route to a human.</p>
+  </div>
+  <p>For production: authorized order + inventory integration, photo upload with QC workflow, courier API for pickup, real status webhooks, and customer notifications.</p>
+</dialog>
+</body>
+</html>

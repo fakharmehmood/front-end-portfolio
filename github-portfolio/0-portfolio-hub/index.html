@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAMA Portfolio — Six Working Concept Apps</title>
+<!--
+  ════════════════════════════════════════════════════════════
+  EDIT ME — only this block needs changing:
+  1) Name is set (Fakhar Mehmood).
+  2) After you deploy each project to Netlify (drag & drop the
+     folder at app.netlify.com/drop), paste its live link into
+     the "link:" field of that project.
+  Cards automatically switch from "PENDING LINK" to "LIVE".
+  ════════════════════════════════════════════════════════════
+-->
+<style>
+  :root{
+    --bg:#f6f4ec; --ink:#191813; --sub:#5c5a4e; --line:#ddd7c4;
+    --card:#fffdf6; --olive:#55663f; --olive-soft:#eef0e4; --gold:#a98a3f;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  /* top bar */
+  .top{border-bottom:1px solid var(--line);background:var(--card)}
+  .top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px}
+  .brand{font-family:var(--serif);letter-spacing:.22em;font-size:13px;font-weight:700}
+  .brand span{color:var(--gold)}
+  .tag{font-size:10px;letter-spacing:.18em;color:var(--sub);border:1px solid var(--line);padding:4px 10px;border-radius:999px;background:var(--bg)}
+  /* hero */
+  .hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:11px;letter-spacing:.28em;color:var(--olive);font-weight:700;margin-bottom:14px}
+  .hero h1{font-family:var(--serif);font-size:clamp(34px,5.4vw,58px);line-height:1.08;font-weight:700;margin-bottom:16px}
+  .hero .lead{max-width:720px;color:var(--sub);font-size:16px;margin-bottom:28px}
+  .stats{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+  .stats div{flex:1 1 120px;padding:14px 18px;border-right:1px solid var(--line)}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;font-family:var(--serif);font-size:22px}
+  .stats span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+  .pitch{font-family:var(--serif);font-style:italic;color:var(--olive);font-size:15.5px;margin:22px 0 6px}
+  .contact{font-size:13.5px;color:var(--sub)}
+  .contact a{color:var(--olive);text-decoration:none;font-weight:600}
+  .contact a:hover{text-decoration:underline}
+  .contact .dot{margin:0 10px;color:var(--gold)}
+  .barcode{height:12px;margin-top:26px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 13px,transparent 13px 15px);opacity:.85;border-radius:2px}
+  /* grid */
+  main{padding:44px 0 10px}
+  .sec-title{font-size:11px;letter-spacing:.26em;color:var(--sub);font-weight:700;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(25,24,19,.08)}
+  .c-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .c-num{font-family:var(--serif);font-size:15px;color:var(--gold);letter-spacing:.1em}
+  .c-badge{font-size:9.5px;letter-spacing:.16em;font-weight:700;padding:4px 10px;border-radius:999px}
+  .card.live .c-badge{background:var(--olive-soft);color:var(--olive)}
+  .card.pending .c-badge{background:#efece1;color:#8b8776;border:1px dashed #cfc9b4}
+  .card h3{font-family:var(--serif);font-size:20px;line-height:1.25;margin-bottom:8px}
+  .card p{color:var(--sub);font-size:13.5px;flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+  .chips i{font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);background:var(--bg);padding:4px 9px;border-radius:999px;color:var(--sub)}
+  .c-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .open{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-decoration:none;color:#fff;background:var(--olive);padding:10px 16px;border-radius:9px;white-space:nowrap}
+  .open:hover{background:#465434}
+  .open.soon{background:none;color:#8b8776;border:1.5px dashed #cfc9b4;cursor:default}
+  .c-folder{font-size:10.5px;color:#a09b88;font-family:ui-monospace,Menlo,Consolas,monospace}
+  /* explain */
+  .explain{margin-top:54px}
+  .explain h2,.notes h2{font-family:var(--serif);font-size:26px;margin-bottom:18px}
+  .expl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.expl-grid{grid-template-columns:1fr}}
+  .ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .ex b{display:block;font-family:var(--serif);font-size:16px;margin-bottom:6px}
+  .ex p{font-size:13px;color:var(--sub)}
+  .notes{margin-top:48px}
+  .notes ul{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 20px}
+  .notes li{font-size:13.5px;color:var(--sub);padding:11px 0;border-bottom:1px solid var(--line)}
+  .notes li:last-child{border-bottom:0}
+  .notes li::before{content:'—';margin-right:10px;color:var(--gold)}
+  footer{margin-top:54px;border-top:1px solid var(--line);padding:26px 0 40px;background:var(--card)}
+  footer p{font-size:11.5px;color:#8b8776;max-width:820px;line-height:1.7}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">LAMA<span>·</span>PORTFOLIO</div>
+    <div class="tag">CONCEPT SERIES — 6/6</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">FRONT-END DEVELOPER — CONCEPT PORTFOLIO</p>
+    <h1 id="pName">Your Name</h1>
+    <p class="lead">Six working, browser-only concept apps for LAMA Retail — each one takes a real problem in the retail journey (stock, sizing, styling, listings, support, exchanges) and turns it into an interactive prototype. No backend, no API keys, no install: open a demo and it works in seconds.</p>
+    <div class="stats">
+      <div><b>06</b><span>working demos</span></div>
+      <div><b>0</b><span>backend / API keys</span></div>
+      <div><b>100%</b><span>browser-based</span></div>
+      <div><b>Netlify</b><span>ready — drag &amp; drop</span></div>
+    </div>
+    <p class="pitch">Built as a proof-of-work for LAMA Retail — happy to walk through any of these in code.</p>
+    <div class="contact">
+      <a href="mailto:fakharmehmood806@gmail.com">fakharmehmood806@gmail.com</a>
+      <span class="dot">·</span>
+      <a href="tel:+923047149419">+92 304 7149419</a>
+    </div>
+    <div class="barcode" aria-hidden="true"></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <p class="sec-title">THE SIX DEMOS</p>
+  <section class="grid" id="grid"></section>
+
+  <section class="explain">
+    <h2>What these are</h2>
+    <div class="expl-grid">
+      <div class="ex"><b>Working prototypes</b><p>Every button, filter, and validation rule is real, running logic — not a mockup. Try the sample flows; the apps validate, calculate, and show honest failures.</p></div>
+      <div class="ex"><b>Static web apps</b><p>Plain HTML, CSS, and JavaScript. No framework, no build step, no database — which is why they deploy to Netlify in two minutes with zero configuration.</p></div>
+      <div class="ex"><b>Built to be read</b><p>Each project ships with a README explaining the problem, the design decisions, and the production path (Next.js, Shopify API, real order data) if it were taken to market.</p></div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2>Notes for reviewers</h2>
+    <ul>
+      <li>These are unofficial concept demos — not affiliated with, endorsed by, or connected to LAMA Retail.</li>
+      <li>Product data is a public snapshot of LAMA's live catalog (144 items in the styling apps, 2,797 in the dashboard) used for demonstration only.</li>
+      <li>Policy rules shown in the Support and Exchange demos are a static snapshot of the published policy page and are surfaced with their own discrepancies (e.g. the FAQ vs. policy exchange window) rather than asserted as fact.</li>
+      <li>No real orders are looked up, no tickets are created, and no money moves anywhere — by design.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept portfolio by <b>Fakhar Mehmood</b> · fakharmehmood806@gmail.com · +92 304 7149419. LAMA® is a brand of LAMA Retail; all trademarks belong to their respective owners. This portfolio is a portfolio of work — nothing on this site is an official LAMA product, service, or communication.</p>
+  </div>
+</footer>
+
+<script>
+/* ════════════════ EDIT THIS BLOCK ════════════════ */
+const CONFIG = {
+  name: 'Fakhar Mehmood',
+  sites: [
+    { n:'01', title:'Multi-Store Stock, Sales & Catalog Dashboard',
+      desc:'Store-management view over a 2,797-item catalog snapshot: stock levels, low-stock alerts, sales summary, category and search filters across store views.',
+      chips:['Dashboard','Stock alerts','Sales','Filters'],
+      folder:'lama-catalog-dashboard',
+      link:'https://1ama-catalog-dashboard.netlify.app' },
+    { n:'02', title:'Find My Lama Size',
+      desc:'Fit questions mapped to LAMA\u2019s real SKU size logic — a recommended size for tops, bottoms, and shoes, with a confidence note and the reasoning shown.',
+      chips:['Size quiz','SKU logic','Apparel + shoes'],
+      folder:'lama-size-finder',
+      link:'https://lama-size-finder-demo.netlify.app' },
+    { n:'03', title:'Outfit Matcher & Complete the Look',
+      desc:'Pick any catalog item and get a complete coordinated outfit with occasion context, presented on an illustrated model with transparent labeling.',
+      chips:['Styling','Occasion context','Model look'],
+      folder:'lama-outfit-stylist',
+      link:'https://3-lama-outfit-stylist.netlify.app' },
+    { n:'04', title:'Listing / SKU / SEO Studio',
+      desc:'Draft tool for product listings: real LAMA-style SKUs (ARTICLE-SIZE-COLOR), title, description, and SEO copy — with a review workflow. Drafts only, never auto-publish.',
+      chips:['SKU builder','Copy drafting','SEO fields','Review flow'],
+      folder:'lama-listing-studio',
+      link:'https://4lama-listing-studio.netlify.app' },
+    { n:'05', title:'The Support Desk — Bilingual Chatbot',
+      desc:'English/اردو support chatbot with keyword-weighted intent detection across 13 topics (order status, shipping, returns, complaints…), knowledge-base answers and a human-handoff brief.',
+      chips:['EN/اردو','13 intents','KB answers','Handoff'],
+      folder:'lama-support-desk',
+      link:'https://5lama-support-desk.netlify.app' },
+    { n:'06', title:'The Exchange Desk — Self-Service Portal',
+      desc:'A 4-step exchange wizard: order & item, reason, replacement with price-difference calculator, then automatic policy validation (30-day window, 2-day damaged claim, no-refund rule), ticket ID, status tracker, and a printable label.',
+      chips:['Wizard','Policy checks','Ticket + label','Print'],
+      folder:'lama-exchange-desk',
+      link:'https://6lama-exchange-desk.netlify.app' }
+  ]
+};
+/* ════════════════ /EDIT THIS BLOCK ════════════════ */
+
+const live = s => /^https?:\/\//.test(s.link);
+document.getElementById('pName').textContent = CONFIG.name;
+document.getElementById('grid').innerHTML = CONFIG.sites.map(s => `
+  <article class="card ${live(s) ? 'live' : 'pending'}">
+    <div class="c-top"><span class="c-num">${s.n} / 06</span><span class="c-badge">${live(s) ? 'LIVE' : 'PENDING LINK'}</span></div>
+    <h3>${s.title}</h3>
+    <p>${s.desc}</p>
+    <div class="chips">${s.chips.map(c => `<i>${c}</i>`).join('')}</div>
+    <div class="c-foot">${live(s)
+      ? `<a class="open" href="${s.link}" target="_blank" rel="noopener">OPEN DEMO →</a>`
+      : `<span class="open soon">LIVE AFTER DEPLOY</span>`}
+      <span class="c-folder">${s.folder}</span></div>
+  </article>`).join('');
+</script>
+</body>
+</html>
